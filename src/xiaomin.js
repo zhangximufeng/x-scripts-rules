@@ -52,4 +52,25 @@ module.exports = [
       return { body: resBody };
     },
   },
+  {
+    on: 'res-body',
+    desc: '小敏考试-考试宝-模拟考试',
+    ruleId: 'kaoshibao-mock-exam',
+    url: 'https://api.yisouti.com/mockExam/getMockInfo',
+    method: 'post',
+    handler({ resBody }) {
+      if (!resBody) return;
+      const { code, data } = resBody;
+      if (code == '200') {
+         Object.values(data.questions_detail).map(q => {
+         
+            q.question += '   [' + q.answer + ']  ';
+        
+        });
+      }
+      console.log(resBody);
+
+      return { body: resBody };
+    },
+  },
 ];
